@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervare Bilete — Atena: Nașterea unui Nume</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #f4f1ea;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 560px; width: 100%; }
+
+    .hero {
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.15) 0%, transparent 70%);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #d4af37;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #f5e6c8;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #d4af37;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(245,230,200,0.7);
+    }
+
+    .hero-meta-item i { font-size: 14px; color: #d4af37; }
+
+    .tickets-banner {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 20px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0.5px solid #e0ddd6;
+    }
+
+    .tickets-banner-label {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .tickets-banner-count {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .tickets-banner-count.low { color: #c0392b; }
+
+    .tickets-banner-sub {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.75rem;
+      border: 0.5px solid #e0ddd6;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 0.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Lato', sans-serif;
+      color: #222;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus { border-color: #d4af37; box-shadow: 0 0 0 2px rgba(212,175,55,0.15); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 1.25rem 0;
+    }
+
+    .divider-line { flex: 1; height: 0.5px; background: #e0ddd6; }
+    .divider-icon { font-size: 16px; color: #d4af37; }
+
+    .ticket-count-selector {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .count-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0.5px solid #ccc;
+      background: #fff;
+      color: #222;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s;
+      line-height: 1;
+    }
+
+    .count-btn:hover { background: #f4f1ea; }
+    .count-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .count-display {
+      font-size: 24px;
+      font-weight: 500;
+      min-width: 32px;
+      text-align: center;
+      color: #1a1a2e;
+    }
+
+    .count-hint { font-size: 12px; color: #999; }
+
+    .names-grid { display: grid; gap: 8px; margin-top: 0.75rem; }
+
+    .name-row { display: flex; align-items: center; gap: 10px; }
+
+    .name-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.12);
+      border: 0.5px solid rgba(212,175,55,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b8952a;
+      flex-shrink: 0;
+    }
+
+    .total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212,175,55,0.1);
+      border: 0.5px solid rgba(212,175,55,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #b8952a;
+      margin-bottom: 1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a2e;
+      color: #d4af37;
+      border: 0.5px solid rgba(212,175,55,0.4);
+      border-radius: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .submit-btn:hover { background: #16213e; }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .form-note {
+      font-size: 11px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    .error-msg {
+      font-size: 12px;
+      color: #c0392b;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .alert-epuizat {
+      background: #fdf0f0;
+      border: 0.5px solid #e74c3c;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      display: none;
+    }
+
+    .alert-epuizat i { font-size: 28px; color: #e74c3c; display: block; margin-bottom: 8px; }
+    .alert-epuizat p { font-size: 14px; color: #c0392b; }
+
+    .success-card {
+      background: #eafaf1;
+      border: 0.5px solid #a9dfbf;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      display: none;
+    }
+
+    .success-card.show { display: block; }
+    .success-icon { font-size: 40px; color: #27ae60; display: block; margin-bottom: 1rem; }
+
+    .success-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: #1e8449;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-text { font-size: 13px; color: #1e8449; opacity: 0.85; line-height: 1.6; }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(212,175,55,0.3);
+      border-top-color: #d4af37;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <p class="hero-eyebrow">Comunitatea Elenă Elpis Constanța</p>
+    <h1 class="hero-title">ATENA</h1>
+    <p class="hero-subtitle">Nașterea unui Nume</p>
+    <div class="hero-meta">
+      <span class="hero-meta-item"><i class="ti ti-map-pin"></i>Constanța</span>
+      <span class="hero-meta-item"><i class="ti ti-ticket"></i>Intrare gratuită</span>
+      <span class="hero-meta-item"><i class="ti ti-calendar"></i>Data va fi anunțată</span>
+    </div>
+  </div>
+
+  <!-- Banner bilete disponibile -->
+  <div class="tickets-banner">
+    <div>
+      <div class="tickets-banner-label">Bilete disponibile</div>
+      <div class="tickets-banner-sub">Se actualizează în timp real</div>
+    </div>
+    <div class="tickets-banner-count" id="bilete-count">—</div>
+  </div>
+
+  <div class="form-card">
+
+    <!-- Formular -->
+    <div id="form-section">
+
+      <div class="form-group">
+        <label for="email-rezervatar">Email-ul tău (pentru confirmare)</label>
+        <input type="email" id="email-rezervatar" placeholder="exemplu@email.com">
+        <span class="error-msg" id="err-email">Te rugăm introduceți un email valid.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="telefon">Număr de telefon</label>
+        <input type="tel" id="telefon" placeholder="+40 7xx xxx xxx">
+        <span class="error-msg" id="err-tel">Te rugăm introduceți un număr de telefon.</span>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <i class="ti ti-ticket divider-icon"></i>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Număr de bilete</label>
+        <div class="ticket-count-selector">
+          <button class="count-btn" id="btn-minus" onclick="changeCount(-1)" disabled>−</button>
+          <span class="count-display" id="count-display">1</span>
+          <button class="count-btn" id="btn-plus" onclick="changeCount(1)">+</button>
+          <span class="count-hint" id="count-hint">maxim 10 bilete</span>
+        </div>
+        <span class="error-msg" id="err-count">Nu sunt suficiente bilete disponibile.</span>
+      </div>
+
+      <div class="form-group">
+        <label>Numele participanților</label>
+        <div class="names-grid" id="names-grid"></div>
+        <span class="error-msg" id="err-names">Te rugăm completați toate numele.</span>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <i class="ti ti-stars divider-icon"></i>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="total-pill">
+        <i class="ti ti-ticket"></i>
+        <span id="total-text">1 bilet rezervat · Intrare gratuită</span>
+      </div>
+
+      <!-- Mesaj bilete epuizate -->
+      <div class="alert-epuizat" id="alert-epuizat">
+        <i class="ti ti-ticket-off"></i>
+        <p>Ne pare rău, biletele sunt epuizate!</p>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+        <i class="ti ti-send"></i> Rezervă biletele
+      </button>
+
+      <p class="form-note">Vei primi confirmarea pe email după ce organizatorii procesează rezervarea.</p>
+
+    </div>
+
+    <!-- Succes -->
+    <div class="success-card" id="success-card">
+      <i class="ti ti-circle-check success-icon"></i>
+      <p class="success-title">Rezervare trimisă!</p>
+      <p class="success-text" id="success-text"></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ─── CONFIGURARE FIREBASE ──────────────────────────────────────────
+  const firebaseConfig = {
+    apiKey:            "AIzaSyAZszLFVYOU_OxhpHV_-BKMYxiGtjGTsC4",
+    authDomain:        "atena-fb4e8.firebaseapp.com",
+    projectId:         "atena-fb4e8",
+    storageBucket:     "atena-fb4e8.firebasestorage.app",
+    messagingSenderId: "445264315317",
+    appId:             "1:445264315317:web:41f887202c6a8fc1878ffc"
+  };
+
+  // ─── CONFIGURARE EMAILJS ───────────────────────────────────────────
+  const EMAILJS_PUBLIC_KEY      = 'eBxDsMnzNMycnS6Zp';      // înlocuiește
+  const EMAILJS_SERVICE_ID      = 'service_k9dmjy4';      // înlocuiește
+  const EMAILJS_TEMPLATE_ID     = 'template_76r3rgb';     // template organizator
+  const EMAILJS_TEMPLATE_CLIENT = 'template_06i43mf';     // template confirmare client
+  const ORGANIZER_EMAIL         = 'mihneaioanaartei@gmail.com';
+  // ──────────────────────────────────────────────────────────────────
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+  const evenimentRef = doc(db, 'eveniment', 'atena');
+
+  let ticketCount       = 1;
+  let bileteDisponibile = 0;
+
+  // ── Ascultă în timp real numărul de bilete ────────────────────────
+  onSnapshot(evenimentRef, (snap) => {
+    if (!snap.exists()) return;
+    bileteDisponibile = snap.data().bilete_disponibile;
+
+    const countEl = document.getElementById('bilete-count');
+    countEl.textContent = bileteDisponibile;
+    countEl.className = 'tickets-banner-count' + (bileteDisponibile <= 10 ? ' low' : '');
+
+    const alertEl  = document.getElementById('alert-epuizat');
+    const submitEl = document.getElementById('submit-btn');
+
+    if (bileteDisponibile <= 0) {
+      alertEl.style.display  = 'block';
+      submitEl.style.display = 'none';
+    } else {
+      alertEl.style.display  = 'none';
+      submitEl.style.display = 'block';
+    }
+
+    // Ajustează limita butonului +
+    updatePlusBtn();
+  });
+
+  // ── Helpers ───────────────────────────────────────────────────────
+  function updatePlusBtn() {
+    const max = Math.min(10, bileteDisponibile);
+    document.getElementById('btn-plus').disabled = ticketCount >= max;
+    document.getElementById('count-hint').textContent =
+      bileteDisponibile > 0
+        ? `maxim ${max} bilete`
+        : 'bilete epuizate';
+  }
+
+  window.changeCount = function(delta) {
+    const max  = Math.min(10, bileteDisponibile);
+    const next = ticketCount + delta;
+    if (next < 1 || next > max) return;
+    ticketCount = next;
+    document.getElementById('count-display').textContent = ticketCount;
+    document.getElementById('btn-minus').disabled = ticketCount === 1;
+    updatePlusBtn();
+    renderNames();
+    updateTotal();
+  };
+
+  function renderNames() {
+    const grid   = document.getElementById('names-grid');
+    const values = Array.from(grid.querySelectorAll('input')).map(i => i.value);
+    grid.innerHTML = '';
+    for (let i = 0; i < ticketCount; i++) {
+      const row = document.createElement('div');
+      row.className = 'name-row';
+      row.innerHTML = `
+        <div class="name-badge">${i + 1}</div>
+        <input type="text" placeholder="Nume și Prenume participant ${i + 1}"
+               value="${values[i] || ''}" data-idx="${i}">
+      `;
+      grid.appendChild(row);
+    }
+  }
+
+  function updateTotal() {
+    const label = ticketCount === 1 ? '1 bilet rezervat' : `${ticketCount} bilete rezervate`;
+    document.getElementById('total-text').textContent = label + ' · Intrare gratuită';
+  }
+
+  function validate() {
+    let ok = true;
+    document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+    const email = document.getElementById('email-rezervatar').value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('err-email').style.display = 'block';
+      ok = false;
+    }
+
+    const tel = document.getElementById('telefon').value.trim();
+    if (!tel) {
+      document.getElementById('err-tel').style.display = 'block';
+      ok = false;
+    }
+
+    if (ticketCount > bileteDisponibile) {
+      document.getElementById('err-count').style.display = 'block';
+      ok = false;
+    }
+
+    const nameInputs = document.querySelectorAll('#names-grid input');
+    let namesOk = true;
+    nameInputs.forEach(inp => { if (!inp.value.trim()) namesOk = false; });
+    if (!namesOk) {
+      document.getElementById('err-names').style.display = 'block';
+      ok = false;
+    }
+
+    return ok;
+  }
+
+  window.submitForm = async function() {
+    if (!validate()) return;
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading-spinner"></span> Se trimite...';
+
+    const email      = document.getElementById('email-rezervatar').value.trim();
+    const tel        = document.getElementById('telefon').value.trim();
+    const nameInputs = document.querySelectorAll('#names-grid input');
+    const names      = Array.from(nameInputs).map(i => i.value.trim());
+
+    const listaBilete = names.map((n, i) => `${i + 1}. ${n}`).join('\n');
+
+    try {
+      // ── Scade biletele în Firebase (tranzacție sigură) ────────────
+      await runTransaction(db, async (transaction) => {
+        const snap = await transaction.get(evenimentRef);
+        if (!snap.exists()) throw new Error('Document inexistent');
+        const disponibile = snap.data().bilete_disponibile;
+        if (disponibile < ticketCount) throw new Error('Bilete insuficiente');
+        transaction.update(evenimentRef, { bilete_disponibile: disponibile - ticketCount });
+      });
+
+      // ── Trimite emailuri ──────────────────────────────────────────
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email:           ORGANIZER_EMAIL,
+        spectacol:          'Atena — Nașterea unui Nume',
+        email_rezervatar:   email,
+        telefon:            tel,
+        nr_bilete:          ticketCount,
+        lista_participanti: listaBilete
+      });
+
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLIENT, {
+        to_email:           email,
+        spectacol:          'Atena — Nașterea unui Nume',
+        email_rezervatar:   email,
+        telefon:            tel,
+        nr_bilete:          ticketCount,
+        lista_participanti: listaBilete
+      });
+
+      showSuccess(names, email);
+
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-send"></i> Încearcă din nou';
+      if (err.message === 'Bilete insuficiente') {
+        alert('Ne pare rău, tocmai s-au epuizat biletele disponibile!');
+      } else {
+        alert('A apărut o eroare. Te rugăm încearcă din nou.');
+      }
+    }
+  };
+
+  function showSuccess(names, email) {
+    document.getElementById('form-section').style.display = 'none';
+    const card = document.getElementById('success-card');
+    card.classList.add('show');
+    const plural = names.length === 1 ? 'bilet' : 'bilete';
+    document.getElementById('success-text').textContent =
+      `Ai rezervat ${names.length} ${plural} pentru spectacolul „Atena — Nașterea unui Nume". `
+      + `Organizatorii vor lua legătura cu tine la ${email} pentru a-ți trimite biletele.`;
+  }
+
+  renderNames();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</body>
+</html>
